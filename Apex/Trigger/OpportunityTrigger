@@ -1,0 +1,7 @@
+trigger OpportunityTrigger on Opportunity (after insert) {
+    for(Opportunity opp : Trigger.new) {
+        if(opp.AccountId != null) {
+            System.enqueueJob(new OpportunityQueueable(opp.Id));
+        }
+    }
+}

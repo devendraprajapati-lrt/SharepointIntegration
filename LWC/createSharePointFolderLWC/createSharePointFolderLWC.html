@@ -1,0 +1,94 @@
+<template>
+    <lightning-card title="OneDrive Documents" icon-name="standard:folder">
+
+        <!-- Create Folder Section -->
+        <div class="folder-section slds-grid slds-gutters">
+            <div class="slds-col">
+                <lightning-input
+                    label="Folder Name"
+                    value={folderName}
+                    onchange={handleFolderNameChange}
+                    class="custom-input">
+                </lightning-input>
+            </div>
+            <div class="slds-col slds-align-bottom">
+                <lightning-button
+                    label="Create Folder"
+                    variant="brand"
+                    onclick={createFolder}
+                    class="custom-button">
+                </lightning-button>
+            </div>
+        </div>
+
+<!-- Create Word -->
+        <!-- <div class="slds-p-around_medium slds-grid slds-gutters">
+            <div class="slds-col">
+                <lightning-input
+                    label="Word File Name"
+                    value={wordFileName}
+                    onchange={handleWordNameChange}>
+                </lightning-input>
+            </div>
+            <div class="slds-col slds-align-bottom">
+                <lightning-button
+                    label="Create Word"
+                    icon-name="doctype:word"
+                    variant="success"
+                    onclick={createWord}>
+                </lightning-button>
+            </div>
+        </div> -->
+        
+        <!-- Breadcrumb -->
+        <div class="breadcrumb-container slds-p-horizontal_medium slds-m-bottom_small">
+            <strong>Path:</strong>
+            <template for:each={breadcrumbSegments} for:item="segment">
+                <span key={segment.key} class="breadcrumb-item">
+                    <a
+                        href="javascript:void(0)"
+                        data-index={segment.index}
+                        onclick={handleBreadcrumbClick}>
+                        {segment.name}
+                    </a>
+                    <template if:true={segment.showSeparator}>
+                        <span class="breadcrumb-separator">&gt;</span>
+                    </template>
+                </span>
+            </template>
+        </div>
+
+        <!-- Folder/File List -->
+        <ul class="folder-list slds-p-around_medium slds-has-dividers_around-space">
+            <template for:each={items} for:item="item">
+                <li key={item.id} class="folder-file-item">
+                    <div class="slds-grid slds-align-middle slds-gap_small">
+                        <lightning-icon icon-name={item.icon} size="small"></lightning-icon>
+
+                        <template if:true={item.isFolder}>
+                            <a
+                                href="javascript:void(0)"
+                                data-id={item.id}
+                                data-name={item.name}
+                                onclick={openFolder}
+                                class="folder-link">
+                                {item.name}
+                            </a>
+                        </template>
+
+                        <template if:false={item.isFolder}>
+                            <lightning-button
+                                label={item.name}
+                                variant="base"
+                                data-url={item.webUrl}
+                                onclick={openFile}
+                                class="file-button">
+                            </lightning-button>
+                        </template>
+                    </div>
+                </li>
+            </template>
+        </ul>
+
+    </lightning-card>
+</template>
